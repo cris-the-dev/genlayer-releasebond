@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReleaseBond: back a release promise, paid when the release ships</title>
+<meta name="description" content="A release promise on GenLayer. Backers fund 'ship vX with feature Y by date'; validators read the GitHub release, check it is final, on time and that its notes cover the feature, and pay the maintainer or refund every backer.">
+<meta name="theme-color" content="#13161B">
+<link rel="stylesheet" href="app.css"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+.hero h1,.big,.dhead h2,.brand{text-transform:uppercase;letter-spacing:.01em;font-weight:800}
+.notice{margin-top:14px;padding:12px 16px;border:1px dashed var(--rule);font-size:15px;background:var(--sheet)}
+.notice b{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.quoted{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--blood);background:var(--sheet);font-style:italic}
+.quoted small{display:block;font:11px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.more{margin-top:12px}
+.goal{margin-top:12px;font:600 17px var(--text)}
+</style>
+</head><body>
+<header class="nav" id="nav"><div class="w">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="logo.svg#m"/></svg><span>Release<em>Bond</em></span></a>
+  <nav><a href="#how">How it works</a><a href="#who">Who it's for</a><a href="#app">Promises</a><a href="#faq">FAQ</a><a href="https://github.com/cris-the-dev/genlayer-releasebond#readme">Docs</a></nav>
+  <button id="connect" type="button">Connect wallet</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+  <div>
+    <span class="live">Live on GenLayer Testnet Bradbury</span>
+    <h1>Fund the feature. <em>The release pays.</em></h1>
+    <p class="lede">A maintainer promises: "ship v2.0 with offline sync by March 1". Users and sponsors back the promise. GenLayer validators read the GitHub release for that tag: it must exist, be final (not a draft or pre-release), be published before the deadline, and its notes must cover the feature. Kept: the pool goes to the maintainer, with the notes' line quoted. Missed: every backer gets their money back.</p>
+    <div class="cta"><a class="btn" href="#app">See promises</a><a class="btn ghost" href="#post">Make a promise</a></div>
+  </div>
+  <article class="proof" aria-label="Example: one promise kept">
+    <header><span>Promise #0 · github.com</span><span>offline sync</span></header>
+    <div class="att ok"><b>Backed</b><code>2 backers</code><p>0.0003 GEN in the pool.</p></div>
+    <div class="att ok"><b>Released</b><code>on time</code><p>“Offline sync for the mobile client: edits made offline are queued…”</p></div>
+    <div class="att ok"><b>Paid</b><code>maintainer</code><p>The whole pool to the maintainer. Missed would refund each backer.</p></div>
+    <footer><span class="stampmini">Kept</span><a href="#app">Open on-chain →</a></footer>
+  </article>
+</div></section>
+
+<div class="w"><div class="stats" id="stats">
+  <div class="stat"><b>–</b><span>Promises</span></div><div class="stat"><b>–</b><span>Kept</span></div>
+  <div class="stat"><b>–</b><span>Backed (GEN)</span></div><div class="stat"><b>–</b><span>Paid to maintainers (GEN)</span></div>
+</div></div>
+
+<section class="sec" id="how"><div class="w">
+  <p class="label">How it works</p>
+  <h2 class="big">The release notes are the receipt.</h2>
+  <ol class="how wide">
+    <li><span>1</span><div><b>Promise</b><p>The maintainer names the GitHub repo, the tag, the feature and the deadline. Validators read the tag now: it must not be released yet.</p></div></li>
+    <li><span>2</span><div><b>Back</b><p>Anyone funds the promise before the deadline, any amount.</p></div></li>
+    <li><span>3</span><div><b>Check</b><p>Anyone asks validators to read the release. Final, on time and the notes cover the feature: kept, with the line quoted and the notes' hash pinned. Published late, or still missing (or only a pre-release) after the deadline: missed.</p></div></li>
+    <li><span>4</span><div><b>Pay or refund</b><p>Kept: the pool goes to the maintainer. Missed: each backing goes back to its backer.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="who"><div class="w">
+  <p class="label">Who it's for</p>
+  <div class="two">
+    <div class="sheet"><h3 class="h">For backers</h3><ul>
+      <li>You pay for a shipped feature, not for a roadmap.</li>
+      <li>Missed or late: your own backing comes back.</li>
+      <li>The deciding line of the notes is quoted on-chain.</li>
+    </ul></div>
+    <div class="sheet"><h3 class="h">For maintainers</h3><ul>
+      <li>Open-source bounties with no platform in the middle.</li>
+      <li>Publish the release as usual: the GitHub release is the proof.</li>
+      <li>Anyone can trigger the check and the payment.</li>
+    </ul></div>
+  </div>
+  <div class="disc">
+    <div class="notice"><b>Final releases only</b>A draft or pre-release does not count. The release must be published before the deadline.</div>
+    <div class="notice"><b>The notes must say it</b>Validators judge the release name and notes. "Coming soon", "partial" or a feature behind an unshipped flag is not covered.</div>
+    <div class="notice"><b>Honest limits</b>Validators read the notes, not the code. A release that claims a feature it does not ship is a matter for the backers' trust in the maintainer.</div>
+  </div>
+</div></section>
+
+<section class="sec" id="app"><div class="w">
+  <p class="label">Promises</p>
+  <h2 class="big">Every promise, read live from the contract.</h2>
+  <p id="status" class="status" hidden></p>
+  <div class="list" id="promises"><p class="empty">Reading the contract…</p></div>
+  <section id="detail" hidden></section>
+  <div id="post" class="postbox">
+    <details>
+      <summary>Make a promise</summary>
+      <form id="create">
+        <div class="row">
+          <label>GitHub repo<input name="repo" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,38}/[A-Za-z0-9._\-]{1,100}" required placeholder="acme/widget"></label>
+          <label>Release tag<input name="tag" maxlength="60" required placeholder="v2.0.0"></label>
+        </div>
+        <label>The feature the release notes will cover<input name="feature" minlength="8" maxlength="300" required placeholder="offline sync for the mobile client"></label>
+        <label>Deadline (your local time)<input name="deadline" type="datetime-local" required></label>
+        <p class="hint">You are the maintainer: the pool is paid to the address that makes the promise.</p>
+        <button type="submit">Read the tag and promise</button>
+      </form>
+    </details>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w">
+  <p class="label">FAQ</p>
+  <div class="faq">
+    <details><summary>Who decides whether the promise was kept?</summary><p>The GitHub release, read by GenLayer validators through the public API. They agree on whether it exists, is final and on time, and whether the notes cover the feature; a "covered" counts only if each finds the quoted line in its own copy of the notes.</p></details>
+    <details><summary>Can a maintainer promise something already released?</summary><p>No. Making a promise reads the tag first and refuses one that already has a final release.</p></details>
+    <details><summary>What if the release comes out a day late?</summary><p>Missed. The release's publish time must be before the deadline; every backer can be refunded.</p></details>
+    <details><summary>What if GitHub cannot be read?</summary><p>Nothing moves until it can. Money stays in the contract.</p></details>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w"><div class="closing">
+  <div><h2 class="big">Roadmaps with money on them.</h2><p>Name the tag and the feature, collect the backing, and let consensus read the release.</p></div>
+  <a class="btn" href="#post">Make a promise</a>
+</div></div></section>
+</main>
+
+<script type="module">
+import { contract, wireWallet, send, status, gen, toWei, esc, short, $, EXPLORER, payingTx, finalizeTx } from "./gl.js";
+const ADDR = "0xa19aDF2cbc05284b45a72F6dEf218DE47751e1bB";
+const db = contract(ADDR);
+const B = BigInt;
+let me = null, items = [], view = { id: null, backings: [], payouts: [], pnext: 0 };
+const when = (ts) => ts ? new Date(ts * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "–";
+const addr = (a) => `<a class="mono" href="${EXPLORER}/address/${esc(a)}">${esc(short(a))}</a>${me && a.toLowerCase() === me.toLowerCase() ? " (you)" : ""}`;
+const cls = { OPEN: "", MET: "ok", MISSED: "bad" };
+const ANSWER = { none: "no final release yet", prerelease: "only a pre-release", late: "published after the deadline", covered: "covered", not_covered: "the notes do not cover the feature" };
+
+async function load(openId) {
+  try {
+    const all = [];
+    for (let s = 0; s !== null; ) { const r = await db.read("get_promises", [s, 50]); all.push(...r.items); s = r.next; }
+    items = all.reverse();
+    const sum = (f) => gen(items.reduce((t, m) => t + B(f(m)), 0n));
+    $("#stats").innerHTML = [[items.length, "Promises"], [items.filter((p) => p.status === "MET").length, "Kept"], [sum((p) => p.pool), "Backed (GEN)"], [sum((p) => p.paid), "Paid to maintainers (GEN)"]]
+      .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+    $("#promises").innerHTML = items.length ? items.map((p) => `<a class="item" href="#promise-${p.id}" data-id="${p.id}">
+      <div><b>${esc(p.repo)} ${esc(p.tag)}</b><small>#${p.id} · ${p.status === "MET" ? "kept" : p.status.toLowerCase()} · ${p.backers} backers · ${gen(p.pool)} GEN</small></div></a>`).join("")
+      : `<p class="empty">No promises yet.</p>`;
+    const h = location.hash.match(/^#promise-(\d+)$/), id = openId ?? (h ? Number(h[1]) : null);
+    if (items.length) await open(Number.isInteger(id) && items.some((p) => p.id === id) ? id : items[0].id);
+  } catch (e) {
+    $("#promises").innerHTML = `<p class="empty">Could not read the contract: ${esc(e.message)}</p>`;
+  }
+}
+async function morePayouts() { const r = await db.read("get_payouts", [view.pnext, 20, true]); view.payouts.push(...r.items); view.pnext = r.next; }
+async function open(id) {
+  view = { id, backings: [], payouts: [], pnext: 0 };
+  for (let s = 0; s !== null; ) { const r = await db.read("get_backings", [id, s, 50]); view.backings.push(...r.items); s = r.next; }
+  await morePayouts();
+  await show();
+}
+
+function actions(p, recov, now) {
+  if (!me) return `<p class="connect-hint">Connect a wallet to back, read the release or pay.</p>`;
+  const out = [], row = (hint, btn) => `<p class="hint">${hint}</p><div>${btn}</div>`;
+  if (p.status === "OPEN" && now < p.deadline)
+    out.push(`<form data-form="back" class="row" style="align-items:end"><label>Back this promise (GEN)<input name="amount" inputmode="decimal" required value="0.001"></label><div><button>Back</button></div></form>`);
+  if (p.status === "OPEN") out.push(`<form data-form="check" class="row" style="align-items:end">${row(now < p.deadline ? "Ask validators to read the release now. Final, on time and covering the feature: kept." : "The deadline passed. Reading the release now settles the promise: kept if a covering release came out in time, otherwise missed.", `<button class="ghost">Read the release</button>`)}</form>`);
+  if (p.status === "MET" && B(p.pool) > B(p.paid)) out.push(`<form data-form="pay" class="row" style="align-items:end">${row(`Pay ${gen(B(p.pool) - B(p.paid))} GEN to the maintainer.`, `<button>Pay the maintainer</button>`)}</form>`);
+  if (B(recov) > 0n) out.push(`<form data-form="recover" class="row" style="align-items:end"><label>Recover ${gen(recov)} GEN from a failed transfer, to<input name="to" pattern="0x[0-9a-fA-F]{40}" value="${esc(me)}" required></label><div><button>Recover</button></div></form>`);
+  return out.length ? `<div style="display:grid;gap:16px;margin-top:20px">${out.join("")}</div>` : "";
+}
+
+// Whether a backing can be refunded now.
+const refundable = (p, b) => p.status === "MISSED" && b.status === "HELD";
+
+function backings(p) {
+  if (!p.backers) return `<p class="hint">No backers yet.</p>`;
+  return `<div class="tbl"><table><tbody>${view.backings.map((b) => `<tr><td>${addr(b.backer)} · ${gen(b.amount)} GEN</td><td class="r">${b.status === "PAID" ? "refunded" : me && refundable(p, b) ? `<button class="ghost" data-act="refund" data-arg="${b.id}">Refund</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function ruling(p) {
+  if (p.status === "OPEN") return p.reason ? `<div class="notice"><b>Last reading: ${esc(ANSWER[p.answer] ?? p.answer)}</b>${esc(p.reason)}</div>` : "";
+  if (p.status === "MISSED") return `<div class="notice"><b>Missed: ${esc(ANSWER[p.answer] ?? p.answer)}</b>${esc(p.reason)} Every backer can be refunded.</div>`;
+  return `<div class="quoted"><small>Consensus: kept · published ${when(p.published)} · notes <span class="mono">${esc(p.notes_hash.slice(0, 12))}…</span></small>“${esc(p.quote)}”</div>`;
+}
+
+async function show() {
+  const p = items.find((x) => x.id === view.id);
+  const recov = me ? await db.read("get_recoverable", [me]) : 0;
+  const el = $("#detail"), now = Math.floor(Date.now() / 1000);
+  const rel = `https://github.com/${p.repo}/releases/tag/${encodeURIComponent(p.tag)}`;
+  el.hidden = false;
+  el.innerHTML = `<div class="dhead"><div><small>Promise #${p.id} · made ${when(p.at)} by ${addr(p.maintainer)}</small><h2>${esc(p.repo)} ${esc(p.tag)} <span class="tag ${cls[p.status]}">${p.status === "MET" ? "kept" : p.status.toLowerCase()}</span></h2>
+    <p class="goal">Ships: ${esc(p.feature)}</p>
+    <p>Checked on <a href="${esc(rel)}" rel="noopener nofollow">the GitHub release ↗</a></p></div></div>
+    <div class="mini">
+      <div><span>Pool</span><b>${gen(p.pool)} GEN · ${p.backers}</b></div>
+      <div><span>Deadline</span><b>${when(p.deadline)}</b></div>
+      <div><span>Paid</span><b>${gen(p.paid)} GEN</b></div>
+      <div><span>Refunded</span><b>${gen(p.refunded)} GEN</b></div>
+    </div>
+    ${ruling(p)}
+    <h3>Backers</h3>
+    <p class="hint">Anyone can refund a backing of a missed promise; the money always goes to the backer.</p>
+    ${backings(p)}
+    <h3>Unsettled transfers</h3>
+    <p class="hint">A payment is marked delivered or failed from its own transfer result, once the paying transaction is finalized. Anyone can settle.</p>
+    ${view.payouts.length ? `<div class="tbl"><table><tbody>${view.payouts.map((x) => `<tr><td class="num mut">#${x.id}</td><td>${esc(x.kind)}, ${gen(x.amount)} GEN to ${addr(x.to)}</td><td class="r">${me ? `<button class="ghost" data-act="settle_payout" data-arg="${x.id}">Settle</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="hint">None${view.pnext !== null ? " in the range read so far" : ""}.</p>`}
+    ${view.pnext !== null ? `<button class="ghost more" data-act="more-payouts">More transfers</button>` : ""}
+    ${actions(p, recov, now)}`;
+  document.querySelectorAll("#promises .item").forEach((x) => x.toggleAttribute("aria-current", Number(x.dataset.id) === p.id));
+}
+
+async function settle(pid) {
+  const p = await db.read("get_payout", [pid]);
+  let tx = payingTx(ADDR, p.sender, p.at);
+  if (!tx) tx = prompt(`Payout #${pid} was created by a transaction from ${p.sender} at ${when(p.at)}. Paste that GenLayer transaction hash (0x…):`)?.trim();
+  if (!tx) return;
+  status(`Settle payout #${pid}: looking up the finalization of ${short(tx)}…`);
+  const fin = await finalizeTx(tx).catch(() => null);
+  if (!fin) return status(`Settle payout #${pid}: the paying transaction is not finalized yet (or not found). Try again later.`, true);
+  if (await send(db, `Settle payout #${pid}`, "settle_payout", [pid, tx, fin], 0n, async () => (await db.read("get_payout", [pid])).status !== "SENT")) load(view.id);
+}
+
+addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 8), { passive: true });
+document.querySelectorAll('a[href="#post"]').forEach((a) => a.addEventListener("click", () => { $("#post details").open = true; }));
+$("#promises").addEventListener("click", (ev) => { const t = ev.target.closest(".item[data-id]"); if (t) { ev.preventDefault(); history.replaceState(null, "", `#promise-${t.dataset.id}`); open(Number(t.dataset.id)); $("#detail").scrollIntoView({ behavior: "smooth" }); } });
+$("#detail").addEventListener("click", async (ev) => {
+  const fn = ev.target.dataset?.act;
+  if (fn === "more-payouts") { await morePayouts(); return show(); }
+  if (fn === "settle_payout") return settle(Number(ev.target.dataset.arg));
+  if (fn === "refund") {
+    const b = view.backings.find((x) => x.id === Number(ev.target.dataset.arg));
+    if (await send(db, `Refund backing #${b.id}`, "refund", [b.id], 0n, async () => (await db.read("get_backing", [b.id])).status === "PAID", b.backer)) load(view.id);
+  }
+});
+$("#detail").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, fn = f.dataset.form, id = view.id, p = items.find((x) => x.id === id);
+  try {
+    if (fn === "back") {
+      if (await send(db, "Back", "back", [id], toWei(f.amount.value), async () => (await db.read("get_promise", [id])).backers > p.backers)) load(id);
+    } else if (fn === "check") {
+      if (await send(db, "Read the release", "check", [id], 0n, async () => true)) load(id);
+    } else if (fn === "pay") {
+      if (await send(db, "Pay the maintainer", "pay_maintainer", [id], 0n, async () => B((await db.read("get_promise", [id])).paid) > B(p.paid), p.maintainer)) load(id);
+    } else if (await send(db, "recover", "recover", [f.to.value], 0n, async () => B(await db.read("get_recoverable", [me])) === 0n, f.to.value)) load(id);
+  } catch (err) { status(err.message, true); }
+});
+$("#create").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, n = items.length, ts = (x) => Math.floor(new Date(x.value).getTime() / 1000);
+  try {
+    const args = [f.repo.value.trim(), f.tag.value.trim(), f.feature.value.trim(), ts(f.deadline)];
+    if (await send(db, "Promise", "promise", args, 0n, async () => (await db.read("get_promises", [0, 1])).total === n + 1)) { f.reset(); load(n); }
+  } catch (err) { status(err.message, true); }
+});
+wireWallet((a) => { me = a; if (view.id !== null) show(); });
+load();
+</script>
+<footer><div class="w">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="logo.svg#m"/></svg><span>Release<em>Bond</em></span></a>
+  <nav><a href="https://github.com/cris-the-dev/genlayer-releasebond#readme">Docs</a><a href="https://github.com/cris-the-dev/genlayer-releasebond">GitHub</a><a href="https://explorer-bradbury.genlayer.com/address/0xa19aDF2cbc05284b45a72F6dEf218DE47751e1bB">Contract</a><a href="https://genlayer.com">Built on GenLayer</a></nav>
+</div></footer>
+</body></html>
